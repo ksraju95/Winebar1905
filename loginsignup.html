@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WineBar Login & Signup</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ================= GOOGLE FONT ================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* ================= BODY ================= */
+body{
+  background:#f2f2f2;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  transition:0.4s;
+}
+
+body.dark{
+  background:#111;
+  color:#fff;
+}
+
+/* ================= TOP BUTTONS ================= */
+.top-controls{
+  position:absolute;
+  top:15px;
+  right:15px;
+  display:flex;
+  gap:10px;
+}
+
+.top-controls button{
+  width:40px;
+  height:40px;
+  border:none;
+  border-radius:10px;
+  background:#1b8f3f;
+  color:#fff;
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* ================= CONTAINER ================= */
+.container{
+  width:100%;
+  max-width:430px;
+  background:#fff;
+  border-radius:25px;
+  padding:30px;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:0.4s;
+}
+
+body.dark .container{
+  background:#1d1d1d;
+}
+
+/* ================= CLOSE BUTTON ================= */
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:18px;
+  font-size:20px;
+  cursor:pointer;
+  color:#666;
+}
+
+.close-btn:hover{
+  color:#1b8f3f;
+}
+
+/* ================= FORM ================= */
+.form-box{
+  display:none;
+}
+
+.form-box.active{
+  display:block;
+}
+
+/* ================= HEADINGS ================= */
+h1{
+  text-align:center;
+  color:#1b8f3f;
+  font-size:40px;
+  margin-bottom:8px;
+  font-weight:700;
+}
+
+h2{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:25px;
+}
+
+/* ================= INPUTS ================= */
+.input-box{
+  margin-bottom:18px;
+}
+
+.input-box input{
+  width:100%;
+  height:55px;
+  border:1px solid #ccc;
+  border-radius:15px;
+  padding:0 18px;
+  font-size:16px;
+  outline:none;
+  background:transparent;
+}
+
+body.dark .input-box input{
+  border:1px solid #555;
+  color:#fff;
+}
+
+.input-box input:focus{
+  border-color:#1b8f3f;
+}
+
+/* ================= PASSWORD ================= */
+.password-box{
+  position:relative;
+}
+
+.password-box i{
+  position:absolute;
+  top:50%;
+  right:18px;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:#666;
+}
+
+/* ================= OPTIONS ================= */
+.options{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+  font-size:14px;
+}
+
+.options a{
+  text-decoration:none;
+  color:#1b8f3f;
+}
+
+.options label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  width:100%;
+  height:55px;
+  border:none;
+  border-radius:15px;
+  background:#1b8f3f;
+  color:#fff;
+  font-size:20px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.02);
+}
+
+/* ================= SOCIAL ================= */
+.social-icons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:25px 0 15px;
+}
+
+.social-icons a{
+  width:52px;
+  height:52px;
+  border:1px solid #ccc;
+  border-radius:12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-decoration:none;
+  color:#111;
+  font-size:22px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  background:#1b8f3f;
+  color:#fff;
+  border-color:#1b8f3f;
+}
+
+body.dark .social-icons a{
+  color:#fff;
+  border:1px solid #555;
+}
+
+/* ================= SWITCH TEXT ================= */
+.switch-text{
+  text-align:center;
+  font-size:16px;
+}
+
+.switch-text span{
+  color:#1b8f3f;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:480px){
+
+  .container{
+    padding:22px;
+  }
+
+  h1{
+    font-size:32px;
+  }
+
+  h2{
+    font-size:26px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP BUTTONS -->
+<div class="top-controls">
+
+  <!-- DARK LIGHT -->
+  <button id="themeBtn">
+    <i class="fa-solid fa-moon"></i>
+  </button>
+
+  <!-- LTR RTL -->
+  <button id="dirBtn">
+    LTR
+  </button>
+
+</div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+  <!-- CLOSE BUTTON -->
+  <div class="close-btn">
+    <i class="fa-solid fa-xmark"></i>
+  </div>
+
+  <!-- ================= LOGIN ================= -->
+  <div class="form-box active" id="loginForm">
+
+    <h1>WineBar</h1>
+    <h2>Login</h2>
+
+    <div class="input-box">
+      <input type="email" placeholder="Email Address">
+    </div>
+
+    <div class="input-box password-box">
+
+      <input type="password"
+      id="loginPassword"
+      placeholder="Password">
+
+      <i class="fa-regular fa-eye"
+      onclick="togglePassword('loginPassword',this)"></i>
+
+    </div>
+
+    <div class="options">
+
+      <label>
+        <input type="checkbox">
+        Remember Me
+      </label>
+
+      <a href="#">Forgot Password?</a>
+
+    </div>
+
+    <button class="btn">
+      Login
+    </button>
+
+    <!-- SOCIAL -->
+    <div class="social-icons">
+
+      <a href="#">
+        <i class="fa-brands fa-google"></i>
+      </a>
+
+      <a href="#">
+        <i class="fa-brands fa-apple"></i>
+      </a>
+
+      <a href="#">
+        <i class="fa-brands fa-facebook"></i>
+      </a>
+
+    </div>
+
+    <p class="switch-text">
+      New User?
+      <span onclick="showSignup()">Sign Up</span>
+    </p>
+
+  </div>
+
+  <!-- ================= SIGNUP ================= -->
+  <div class="form-box" id="signupForm">
+
+    <h1>WineBar</h1>
+    <h2>Create Account</h2>
+
+    <div class="input-box">
+      <input type="text"
+      placeholder="Full Name">
+    </div>
+
+    <div class="input-box">
+      <input type="email"
+      placeholder="Email Address">
+    </div>
+
+    <div class="input-box password-box">
+
+      <input type="password"
+      id="signupPassword"
+      placeholder="Password">
+
+      <i class="fa-regular fa-eye"
+      onclick="togglePassword('signupPassword',this)"></i>
+
+    </div>
+
+    <div class="input-box">
+      <input type="password"
+      placeholder="Confirm Password">
+    </div>
+
+    <button class="btn">
+      Sign Up
+    </button>
+
+    <!-- SOCIAL -->
+    <div class="social-icons">
+
+      <a href="#">
+        <i class="fa-brands fa-google"></i>
+      </a>
+
+      <a href="#">
+        <i class="fa-brands fa-apple"></i>
+      </a>
+
+      <a href="#">
+        <i class="fa-brands fa-facebook"></i>
+      </a>
+
+    </div>
+
+    <p class="switch-text">
+      Already have an account?
+      <span onclick="showLogin()">Login</span>
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ================= FORMS ================= */
+
+const loginForm =
+document.getElementById("loginForm");
+
+const signupForm =
+document.getElementById("signupForm");
+
+/* SHOW SIGNUP */
+function showSignup(){
+
+  loginForm.classList.remove("active");
+  signupForm.classList.add("active");
+
+}
+
+/* SHOW LOGIN */
+function showLogin(){
+
+  signupForm.classList.remove("active");
+  loginForm.classList.add("active");
+
+}
+
+/* ================= PASSWORD ================= */
+
+function togglePassword(id,icon){
+
+  const input =
+  document.getElementById(id);
+
+  if(input.type === "password"){
+
+    input.type = "text";
+
+    icon.classList.remove("fa-eye");
+    icon.classList.add("fa-eye-slash");
+
+  }
+
+  else{
+
+    input.type = "password";
+
+    icon.classList.remove("fa-eye-slash");
+    icon.classList.add("fa-eye");
+
+  }
+
+}
+
+/* ================= DARK MODE ================= */
+
+const themeBtn =
+document.getElementById("themeBtn");
+
+themeBtn.onclick = () => {
+
+  document.body.classList.toggle("dark");
+
+  if(document.body.classList.contains("dark")){
+
+    themeBtn.innerHTML =
+    '<i class="fa-solid fa-sun"></i>';
+
+  }
+
+  else{
+
+    themeBtn.innerHTML =
+    '<i class="fa-solid fa-moon"></i>';
+
+  }
+
+};
+
+/* ================= LTR RTL ================= */
+
+const dirBtn =
+document.getElementById("dirBtn");
+
+dirBtn.onclick = () => {
+
+  if(document.documentElement.dir === "ltr"){
+
+    document.documentElement.dir = "rtl";
+
+    dirBtn.innerText = "RTL";
+
+  }
+
+  else{
+
+    document.documentElement.dir = "ltr";
+
+    dirBtn.innerText = "LTR";
+
+  }
+
+};
+
+/* ================= CLOSE BUTTON ================= */
+
+document.querySelector(".close-btn")
+.onclick = () => {
+
+  document.querySelector(".container")
+  .style.display = "none";
+
+};
+
+</script>
+
+</body>
+</html>

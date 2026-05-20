@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wine Bar Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#02110b;
+  color:white;
+  overflow-x:hidden;
+  transition:0.4s;
+}
+
+body.light-mode{
+  background:#f4f4f4;
+  color:#111;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+  display:flex;
+  min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+  width:230px;
+  background:#04170f;
+  border-right:1px solid rgba(255,255,255,0.05);
+  padding:20px 15px;
+  position:fixed;
+  height:100vh;
+  overflow-y:auto;
+  transition:0.4s;
+}
+
+body.light-mode .sidebar{
+  background:white;
+  border-right:1px solid #ddd;
+}
+
+.logo{
+  font-size:30px;
+  font-weight:bold;
+  margin-bottom:35px;
+}
+
+.logo span{
+  color:#37d56c;
+}
+
+.menu-title{
+  color:#888;
+  margin:20px 0 12px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.menu{
+  list-style:none;
+}
+
+.menu li{
+  margin-bottom:10px;
+}
+
+.menu li a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 15px;
+  border-radius:14px;
+  transition:0.3s;
+  font-size:15px;
+}
+
+.menu li a:hover,
+.active{
+  background:linear-gradient(90deg,#145a2d,#1f7b3f);
+  color:white;
+}
+
+.menu-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.menu i{
+  font-size:16px;
+}
+
+.badge{
+  background:#37d56c;
+  color:white;
+  padding:4px 10px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+/* ================= ADMIN ================= */
+
+.admin-box{
+  margin-top:30px;
+  padding:15px;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  background:#081d13;
+}
+
+body.light-mode .admin-box{
+  background:#f1f1f1;
+}
+
+.admin-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.admin-icon{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  background:#37d56c;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+  font-size:18px;
+  color:white;
+}
+
+.logout-btn{
+  display:block;
+  text-align:center;
+  padding:12px;
+  border-radius:12px;
+  background:#10281b;
+  transition:0.3s;
+}
+
+.logout-btn:hover{
+  background:#37d56c;
+  color:white;
+}
+
+/* ================= MAIN ================= */
+
+.main-content{
+  margin-left:230px;
+  width:calc(100% - 230px);
+  padding:20px;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.topbar-left h1{
+  font-size:45px;
+  margin-bottom:8px;
+}
+
+.topbar-left p{
+  color:#bbb;
+  font-size:15px;
+}
+
+body.light-mode .topbar-left p{
+  color:#555;
+}
+
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+/* SEARCH */
+
+.search-box{
+  background:#0b2418;
+  padding:12px 18px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:250px;
+}
+
+body.light-mode .search-box{
+  background:white;
+  border:1px solid #ddd;
+}
+
+.search-box input{
+  background:none;
+  border:none;
+  outline:none;
+  color:inherit;
+  width:100%;
+  font-size:14px;
+}
+
+.search-box i{
+  color:#37d56c;
+}
+
+/* BUTTONS */
+
+.top-btn{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  background:#0b2418;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+body.light-mode .top-btn{
+  background:white;
+  border:1px solid #ddd;
+}
+
+.top-btn:hover{
+  background:#37d56c;
+  color:white;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.card{
+  background:#081d13;
+  border-radius:22px;
+  padding:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:140px;
+  transition:0.3s;
+}
+
+body.light-mode .card{
+  background:white;
+  border:1px solid #ddd;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h3{
+  color:#bbb;
+  font-size:15px;
+  margin-bottom:15px;
+}
+
+.card h2{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.tag{
+  display:inline-block;
+  background:#10371f;
+  color:#37d56c;
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+.card-icon{
+  width:75px;
+  height:75px;
+  border-radius:20px;
+  background:#0f2d1d;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:32px;
+  color:#37d56c;
+}
+
+/* ================= GRID ================= */
+
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.sales-box,
+.activity-box,
+.table-box{
+  background:#081d13;
+  border-radius:22px;
+  padding:22px;
+}
+
+body.light-mode .sales-box,
+body.light-mode .activity-box,
+body.light-mode .table-box{
+  background:white;
+  border:1px solid #ddd;
+}
+
+.sales-box h2,
+.activity-box h2,
+.table-box h2{
+  margin-bottom:20px;
+}
+
+.chart{
+  width:100%;
+  height:240px;
+  border-radius:18px;
+  background:linear-gradient(to top,#0a2b1b,#081d13);
+}
+
+.activity{
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.activity i{
+  width:45px;
+  height:45px;
+  border-radius:12px;
+  background:#10371f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#37d56c;
+}
+
+.activity p{
+  color:#bbb;
+  font-size:14px;
+  margin-top:5px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+table th,
+table td{
+  padding:14px;
+  text-align:left;
+}
+
+table th{
+  color:#999;
+}
+
+.status{
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:12px;
+}
+
+.paid{
+  background:#10371f;
+  color:#37d56c;
+}
+
+.pending{
+  background:#3d2c09;
+  color:#f5b041;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+.dashboard-grid{
+  grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.sidebar{
+  position:relative;
+  width:100%;
+  height:auto;
+}
+
+.dashboard{
+  flex-direction:column;
+}
+
+.main-content{
+  margin-left:0;
+  width:100%;
+}
+
+.topbar{
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.topbar-left h1{
+  font-size:35px;
+}
+
+.search-box{
+  width:100%;
+}
+
+.card{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:15px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+<a href="index.html">
+<span>WineBar </span>
+</a>
+</div>
+
+<div class="menu-title">MAIN</div>
+
+<ul class="menu">
+
+<li>
+<a href="#" class="active">
+<div class="menu-left">
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+</div>
+</a>
+</li>
+
+<li>
+<a href="#">
+<div class="menu-left">
+<i class="fa-solid fa-wine-glass"></i>
+Wine Menu
+</div>
+<span class="badge">24</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<div class="menu-left">
+<i class="fa-solid fa-calendar-check"></i>
+Reservations
+</div>
+<span class="badge">12</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<div class="menu-left">
+<i class="fa-solid fa-users"></i>
+Customers
+</div>
+</a>
+</li>
+
+</ul>
+
+<div class="menu-title">MANAGEMENT</div>
+
+<ul class="menu">
+
+<li>
+<a href="#">
+<div class="menu-left">
+<i class="fa-solid fa-music"></i>
+Live Events
+</div>
+</a>
+</li>
+
+<li>
+<a href="#">
+<div class="menu-left">
+<i class="fa-solid fa-comments"></i>
+Messages
+</div>
+<span class="badge">5</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<div class="menu-left">
+<i class="fa-solid fa-gear"></i>
+Settings
+</div>
+</a>
+</li>
+
+</ul>
+
+<div class="admin-box">
+
+<div class="admin-top">
+
+<div class="admin-icon">
+A
+</div>
+
+<div>
+<h3>Admin</h3>
+<p style="color:#999; font-size:13px;">Wine Bar Manager</p>
+</div>
+
+</div>
+
+<a href="#" class="logout-btn">
+<i class="fa-solid fa-right-from-bracket"></i>
+ Logout
+</a>
+
+</div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+<div class="topbar">
+
+<div class="topbar-left">
+
+<h1>Dashboard</h1>
+
+<p>
+Manage reservations, wines, and luxury services.
+</p>
+
+</div>
+
+<div class="top-actions">
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input type="text" placeholder="Search..." />
+
+</div>
+
+<!-- NOTIFICATION -->
+
+<div class="top-btn">
+<i class="fa-regular fa-bell"></i>
+</div>
+
+<!-- DARK MODE BUTTON -->
+
+<div class="top-btn" id="themeToggle">
+<i class="fa-solid fa-moon"></i>
+</div>
+
+<!-- LTR BUTTON -->
+
+<div class="top-btn">
+LTR
+</div>
+
+</div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="card">
+
+<div>
+
+<h3>Total Reservations</h3>
+
+<h2>248</h2>
+
+<div class="tag">+12%</div>
+
+</div>
+
+<div class="card-icon">
+<i class="fa-solid fa-calendar-check"></i>
+</div>
+
+</div>
+
+<div class="card">
+
+<div>
+
+<h3>Revenue</h3>
+
+<h2>$18K</h2>
+
+<div class="tag">+8%</div>
+
+</div>
+
+<div class="card-icon">
+<i class="fa-solid fa-dollar-sign"></i>
+</div>
+
+</div>
+
+<div class="card">
+
+<div>
+
+<h3>Wine Collections</h3>
+
+<h2>34</h2>
+
+<div class="tag">Updated</div>
+
+</div>
+
+<div class="card-icon">
+<i class="fa-solid fa-wine-bottle"></i>
+</div>
+
+</div>
+
+<div class="card">
+
+<div>
+
+<h3>Guest Rating</h3>
+
+<h2>4.9</h2>
+
+<div class="tag">Excellent</div>
+
+</div>
+
+<div class="card-icon">
+<i class="fa-solid fa-star"></i>
+</div>
+
+</div>
+
+</div>
+
+<!-- GRAPH + ACTIVITY -->
+
+<div class="dashboard-grid">
+
+<div class="sales-box">
+
+<h2>Sales Overview</h2>
+
+<div class="chart">
+
+<svg viewBox="0 0 700 300">
+
+<polyline
+fill="none"
+stroke="#37d56c"
+stroke-width="4"
+points="40,220 150,180 260,210 370,150 480,175 590,110 660,120"/>
+
+<circle cx="660" cy="120" r="7" fill="#37d56c"/>
+
+</svg>
+
+</div>
+
+</div>
+
+<div class="activity-box">
+
+<h2>Latest Activity</h2>
+
+<div class="activity">
+
+<i class="fa-solid fa-wine-glass"></i>
+
+<div>
+<h3>New Wine Added</h3>
+<p>Italian wine collection updated.</p>
+</div>
+
+</div>
+
+<div class="activity">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+<div>
+<h3>Reservation Confirmed</h3>
+<p>VIP table booked successfully.</p>
+</div>
+
+</div>
+
+<div class="activity">
+
+<i class="fa-solid fa-star"></i>
+
+<div>
+<h3>5★ Review</h3>
+<p>Customer rated dining service.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-box">
+
+<h2>Recent Reservations</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Guest</th>
+<th>Service</th>
+<th>Status</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+
+<tr>
+<td>WB-1021</td>
+<td>Rahul</td>
+<td>VIP Lounge</td>
+<td><span class="status paid">Confirmed</span></td>
+<td>$250</td>
+<td>May 28</td>
+</tr>
+
+<tr>
+<td>WB-1022</td>
+<td>Priya</td>
+<td>Wine Tasting</td>
+<td><span class="status pending">Pending</span></td>
+<td>$180</td>
+<td>May 29</td>
+</tr>
+
+<tr>
+<td>WB-1023</td>
+<td>David</td>
+<td>Luxury Dinner</td>
+<td><span class="status paid">Confirmed</span></td>
+<td>$420</td>
+<td>May 30</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+
+document.body.classList.toggle("light-mode");
+
+const icon = themeToggle.querySelector("i");
+
+if(document.body.classList.contains("light-mode")){
+  icon.classList.remove("fa-moon");
+  icon.classList.add("fa-sun");
+}
+else{
+  icon.classList.remove("fa-sun");
+  icon.classList.add("fa-moon");
+}
+
+});
+
+</script>
+
+</body>
+</html>

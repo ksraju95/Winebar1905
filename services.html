@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wine Bar - Services</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#06110b;
+  color:white;
+  overflow-x:hidden;
+  transition:0.4s;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark-mode{
+  background:#f5f5f5;
+  color:#111;
+}
+
+body.dark-mode header{
+  background:linear-gradient(
+  90deg,
+  #ffffff,
+  #f0f0f0,
+  #ffffff
+  );
+}
+
+body.dark-mode .nav-links a{
+  color:#111;
+}
+
+body.dark-mode .service-card,
+body.dark-mode .exp-box,
+body.dark-mode .login-box{
+  background:white;
+  color:#111;
+}
+
+body.dark-mode .experience{
+  background:#ececec;
+}
+
+body.dark-mode footer{
+  background:#dcdcdc;
+}
+
+body.dark-mode p{
+  color:#444 !important;
+}
+
+body.dark-mode .dropdown-menu{
+  background:white;
+}
+
+body.dark-mode .dropdown-menu a{
+  color:#111;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+width:100%;
+position:sticky;
+top:0;
+z-index:999;
+background:linear-gradient(
+90deg,
+#02140c,
+#072518,
+#02140c
+);
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+ 
+.navbar{
+width:92%;
+ 
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 0;
+}
+ 
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#37d56c;
+}
+ 
+/* ================= NAVIGATION ================= */
+ 
+.nav-links{
+display:flex;
+gap:15px;
+align-items:center;
+list-style:none;
+}
+ 
+.nav-links li{
+position:relative;
+}
+ 
+.nav-links a{
+text-decoration:none;
+color:white;
+padding:9px 14px;
+border-radius:12px;
+transition:0.3s;
+display:block;
+font-size:14px;
+}
+ 
+.nav-links a:hover{
+background:rgba(55,213,108,0.1);
+color:#37d56c;
+}
+ 
+.active-home{
+background:rgba(55,213,108,0.12);
+color:#37d56c !important;
+}
+ 
+/* ================= DROPDOWN ================= */
+ 
+.dropdown-menu{
+position:absolute;
+top:50px;
+left:0;
+width:180px;
+background:#0b1f15;
+border-radius:18px;
+padding:10px;
+display:none;
+}
+ 
+.dropdown:hover .dropdown-menu{
+display:block;
+}
+ 
+.dropdown-menu a{
+margin-bottom:8px;
+}
+ 
+/* ================= BUTTONS ================= */
+ 
+.nav-btns{
+display:flex;
+gap:10px;
+}
+ 
+.btn{
+padding:10px 18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(
+135deg,
+#1d8f4a,
+#37d56c
+);
+color:white;
+cursor:pointer;
+font-size:13px;
+transition:0.3s;
+}
+ 
+.btn:hover{
+transform:translateY(-4px);
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  height:88vh;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974')
+  center/cover;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:68px;
+  margin-bottom:25px;
+}
+
+.hero-content span{
+  color:#37d56c;
+}
+
+.hero-content p{
+  max-width:700px;
+  margin:auto;
+  line-height:2;
+  color:#ddd;
+  margin-bottom:30px;
+  font-size:17px;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  color:#37d56c;
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.section-title p{
+  color:#bbb;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services{
+  padding:100px 8%;
+}
+
+.services-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.service-card{
+  background:#102218;
+  border-radius:25px;
+  overflow:hidden;
+  transition:0.4s;
+}
+
+.service-card:hover{
+  transform:translateY(-10px);
+}
+
+.service-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.service-content{
+  padding:25px;
+}
+
+.service-content h3{
+  color:#37d56c;
+  margin-bottom:15px;
+  font-size:26px;
+}
+
+.service-content p{
+  color:#cfcfcf;
+  line-height:2;
+}
+
+/* =========================
+   SERVICE DETAILS
+========================= */
+
+.service-details{
+padding:100px 8%;
+background:#08150f;
+}
+
+.details-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.details-card{
+background:#102218;
+padding:40px 30px;
+border-radius:28px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+.details-card:hover{
+transform:translateY(-10px);
+}
+
+.details-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+
+background:linear-gradient(
+90deg,
+#37d56c,
+#d4af37
+);
+}
+
+.details-icon{
+width:80px;
+height:80px;
+border-radius:20px;
+background:#163524;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+margin-bottom:25px;
+}
+
+.details-icon i{
+font-size:38px;
+color:#37d56c;
+}
+
+.details-card h3{
+font-size:28px;
+margin-bottom:18px;
+color:#37d56c;
+}
+
+.details-card p{
+color:#cfcfcf;
+line-height:2;
+margin-bottom:20px;
+}
+
+.details-card ul{
+list-style:none;
+margin-bottom:25px;
+}
+
+.details-card ul li{
+margin-bottom:12px;
+color:#e0e0e0;
+font-size:15px;
+}
+
+body.dark-mode .details-card{
+background:white;
+color:#111;
+}
+
+body.dark-mode .details-card p,
+body.dark-mode .details-card ul li{
+color:#444;
+}
+/* =========================
+   EXPERIENCE
+========================= */
+
+.experience{
+  padding:100px 8%;
+  background:#08150f;
+}
+
+.experience-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.exp-box{
+  background:#102218;
+  padding:40px 30px;
+  border-radius:25px;
+  text-align:center;
+  transition:0.4s;
+}
+
+.exp-box:hover{
+  transform:translateY(-10px);
+}
+
+.exp-box i{
+  font-size:45px;
+  color:#37d56c;
+  margin-bottom:20px;
+}
+
+.exp-box h3{
+  margin-bottom:15px;
+  font-size:24px;
+}
+
+.exp-box p{
+  color:#cfcfcf;
+  line-height:2;
+}
+
+/* =========================
+   EVENTS
+========================= */
+
+.events{
+  padding:100px 8%;
+}
+
+.events-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:40px;
+  align-items:center;
+}
+
+.events-image img{
+  width:100%;
+  border-radius:30px;
+}
+
+.events-text h2{
+  color:#37d56c;
+  font-size:42px;
+  margin-bottom:20px;
+}
+
+.events-text p{
+  color:#ccc;
+  line-height:2;
+  margin-bottom:25px;
+}
+
+/* =========================
+   LOGIN POPUP
+========================= */
+
+.login-modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.login-box{
+  width:90%;
+  max-width:360px;
+  background:linear-gradient(
+  135deg,
+  #001d12,
+  #012515
+  );
+  padding:28px;
+  border-radius:30px;
+  text-align:center;
+}
+
+.login-box h2{
+  color:#31e05f;
+  font-size:26px;
+  margin-bottom:22px;
+}
+
+.login-box input{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:16px;
+  margin-bottom:14px;
+  outline:none;
+  font-size:15px;
+}
+
+.login-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  margin-top:8px;
+  background:linear-gradient(
+  135deg,
+  #1fa24f,
+  #39d36a
+  );
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.signup-btn{
+  margin-top:14px;
+}
+
+.social-login{
+  display:flex;
+  gap:12px;
+  margin-top:18px;
+}
+
+.social-login button{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.extra-login{
+  margin-top:22px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:20px;
+}
+
+.extra-login p{
+  margin-bottom:14px;
+  color:#ddd;
+}
+
+.create-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(
+  135deg,
+  #ff9800,
+  #ff5722
+  );
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.close-btn{
+  margin-top:18px;
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:red;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+/* =========================
+FOOTER
+========================= */
+
+footer{
+background:#020905;
+padding:80px 8% 20px;
+}
+
+/* FOOTER GRID */
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:60px;
+
+padding-bottom:50px;
+}
+
+/* TITLES */
+
+.footer-box h3{
+color:#28e76d;
+margin-bottom:22px;
+font-size:22px;
+}
+
+/* TEXT */
+
+.footer-box p,
+.footer-box a{
+color:#dddddd;
+line-height:2.2;
+text-decoration:none;
+font-size:16px;
+transition:0.3s;
+}
+
+.footer-box a:hover{
+color:#28e76d;
+}
+
+/* SOCIAL TITLE */
+
+.social-title{
+color:#28e76d;
+font-size:20px;
+margin-top:25px;
+margin-bottom:18px;
+}
+
+/* SOCIAL ICONS */
+
+.socials{
+display:flex;
+gap:18px;
+margin-top:10px;
+}
+
+.socials a{
+width:76px;
+height:76px;
+
+border-radius:20px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:#062016;
+
+color:white;
+
+font-size:28px;
+
+transition:0.4s;
+}
+
+.socials a:hover{
+background:#28e76d;
+color:black;
+transform:translateY(-5px);
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,0.08);
+
+padding-top:35px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+flex-wrap:wrap;
+gap:20px;
+}
+
+/* COPYRIGHT */
+
+.footer-bottom p{
+color:white;
+font-size:17px;
+}
+
+/* FOOTER LINKS */
+
+.footer-links{
+display:flex;
+gap:50px;
+}
+
+.footer-links a{
+color:#f0c63c;
+font-size:17px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.footer-links a:hover{
+color:#28e76d;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.footer-bottom{
+flex-direction:column;
+text-align:center;
+}
+
+.footer-links{
+gap:25px;
+}
+
+.socials{
+justify-content:center;
+}
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.navbar{
+  flex-direction:column;
+  gap:18px;
+}
+
+.nav-links{
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.hero-content h1{
+  font-size:42px;
+}
+
+.hero{
+  height:auto;
+  padding:120px 20px;
+}
+
+.login-box{
+  max-width:320px;
+  padding:24px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+ 
+<div class="navbar">
+ 
+<div class="logo">
+Wine Bar
+</div>
+ 
+<ul class="nav-links">
+ 
+<li class="dropdown">
+ 
+<a href="index.html" class="active-home">
+Home ▾
+</a>
+ 
+<div class="dropdown-menu">
+ 
+<a href="index.html">Home 1</a>
+<a href="home.html">Home 2</a>
+ 
+</div>
+ 
+</li>
+<li><a href="about.html">About</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+ 
+</ul>
+ 
+<div class="nav-btns">
+ 
+<button class="btn"
+onclick="toggleDarkMode()"
+id="darkBtn">
+🌙
+</button>
+ 
+<button class="btn"
+onclick="toggleRTL()"
+id="rtlBtn">
+LTR
+</button>
+ 
+<a href="loginsignup.html" class="btn">Login</a>
+</button>
+ 
+</div>
+ 
+</div>
+ 
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Luxury <span>Wine</span><br>
+Experience
+</h1>
+
+<p>
+Enjoy premium imported wines,
+luxury dining,
+live music,
+and unforgettable nights inside our elegant wine bar.
+</p>
+
+<button class="btn">
+Explore Now
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section class="services">
+
+<div class="section-title">
+
+<h2>
+Our Luxury Services
+</h2>
+
+<p>
+Premium wine experiences specially crafted for guests
+</p>
+
+</div>
+
+<div class="services-container">
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?q=80&w=2070">
+
+<div class="service-content">
+
+<h3>Wine Tasting</h3>
+
+<p>
+Taste premium imported wines
+inside our luxury tasting room atmosphere.
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070">
+
+<div class="service-content">
+
+<h3>Luxury Dining</h3>
+
+<p>
+Enjoy handcrafted dishes perfectly
+paired with world-class wines.
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070">
+
+<div class="service-content">
+
+<h3>Private Events</h3>
+
+<p>
+Celebrate birthdays,
+weddings,
+and romantic candle-light parties.
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974">
+
+<div class="service-content">
+
+<h3>VIP Lounge</h3>
+
+<p>
+Relax inside elegant VIP rooms
+with luxury seating and live music.
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=1974">
+
+<div class="service-content">
+
+<h3>Luxury Lounge</h3>
+
+<p>
+Enjoy candle-light atmosphere,
+premium drinks,
+and relaxing music nights.
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=2070">
+
+<div class="service-content">
+
+<h3>Night Parties</h3>
+
+<p>
+Celebrate unforgettable nights
+with live DJ music and luxury wine parties.
+</p>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= SERVICE DETAILS ================= -->
+
+<section class="service-details">
+
+<div class="section-title">
+
+<h2>
+Service Details
+</h2>
+
+<p>
+Explore our premium wine bar experiences and luxury services
+</p>
+
+</div>
+
+<div class="details-container">
+
+<div class="details-card">
+
+<div class="details-icon">
+<i class="fa-solid fa-wine-bottle"></i>
+</div>
+
+<h3>
+Premium Wine Collection
+</h3>
+
+<p>
+Discover imported red wines, white wines,
+sparkling champagne, and luxury vintage collections
+carefully selected from around the world.
+</p>
+
+<ul>
+<li>✔ French & Italian Wines</li>
+<li>✔ Luxury Vintage Collection</li>
+<li>✔ Premium Champagne</li>
+<li>✔ Wine Expert Recommendations</li>
+</ul>
+
+<button class="btn">
+View Collection
+</button>
+
+</div>
+
+<div class="details-card">
+
+<div class="details-icon">
+<i class="fa-solid fa-utensils"></i>
+</div>
+
+<h3>
+Fine Dining Experience
+</h3>
+
+<p>
+Enjoy chef-special dishes,
+luxury candle-light dinner,
+and perfect food pairings with premium wines.
+</p>
+
+<ul>
+<li>✔ Romantic Dinner</li>
+<li>✔ Premium Food Menu</li>
+<li>✔ Candle Light Atmosphere</li>
+<li>✔ Luxury Table Service</li>
+</ul>
+
+<button class="btn">
+Book Table
+</button>
+
+</div>
+
+<div class="details-card">
+
+<div class="details-icon">
+<i class="fa-solid fa-music"></i>
+</div>
+
+<h3>
+Live Music & Events
+</h3>
+
+<p>
+Experience unforgettable nights
+with live music performances,
+DJ parties,
+and luxury private celebrations.
+</p>
+
+<ul>
+<li>✔ Weekend Live Music</li>
+<li>✔ Birthday Events</li>
+<li>✔ VIP Party Lounge</li>
+<li>✔ Private Celebrations</li>
+</ul>
+
+<button class="btn">
+Explore Events
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+
+<section class="experience">
+
+<div class="section-title">
+
+<h2>
+Why Choose Us
+</h2>
+
+<p>
+Elegant atmosphere and premium hospitality
+</p>
+
+</div>
+
+<div class="experience-container">
+
+<div class="exp-box">
+
+<i class="fa-solid fa-wine-glass"></i>
+
+<h3>Premium Wines</h3>
+
+<p>
+Imported collections selected
+by our professional wine experts.
+</p>
+
+</div>
+
+<div class="exp-box">
+
+<i class="fa-solid fa-music"></i>
+
+<h3>Live Music</h3>
+
+<p>
+Relax with romantic music
+and unforgettable luxury nights.
+</p>
+
+</div>
+
+<div class="exp-box">
+
+<i class="fa-solid fa-utensils"></i>
+
+<h3>Luxury Food</h3>
+
+<p>
+Premium food pairings
+served with elegant presentation.
+</p>
+
+</div>
+
+<div class="exp-box">
+
+<i class="fa-solid fa-star"></i>
+
+<h3>5 Star Service</h3>
+
+<p>
+Professional hospitality
+and unforgettable customer experience.
+</p>
+
+</div>
+
+<div class="exp-box">
+
+<i class="fa-solid fa-champagne-glasses"></i>
+
+<h3>Private Celebrations</h3>
+
+<p>
+Perfect destination for birthdays,
+anniversaries,
+and romantic evenings.
+</p>
+
+</div>
+
+<div class="exp-box">
+
+<i class="fa-solid fa-couch"></i>
+
+<h3>Luxury Interior</h3>
+
+<p>
+Modern interior design
+with premium seating and candle-light atmosphere.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= LOGIN POPUP ================= -->
+
+<div class="login-modal" id="loginModal">
+
+<div class="login-box">
+
+<h2>
+Login / Signup
+</h2>
+
+<input type="email"
+placeholder="Enter Email Address">
+
+<input type="password"
+placeholder="Enter Password">
+
+<button class="login-btn">
+Login
+</button>
+
+<button class="login-btn signup-btn">
+Signup
+</button>
+
+<div class="social-login">
+
+<button>
+<i class="fa-brands fa-google"></i>
+Google
+</button>
+
+<button>
+<i class="fa-brands fa-facebook-f"></i>
+Facebook
+</button>
+
+</div>
+
+<div class="extra-login">
+
+<p>
+Don't have an account?
+</p>
+
+<button class="create-btn">
+Create New Account
+</button>
+
+</div>
+
+<button class="close-btn"
+onclick="closeLogin()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-container">
+
+<!-- FOOTER BOX 1 -->
+
+<div class="footer-box">
+
+<h3>
+Wine Bar
+</h3>
+
+<p>
+Luxury wine tasting room with premium wines,
+fine dining and elegant atmosphere.
+</p>
+
+<h3 class="social-title">
+Social Media Follow Us
+</h3>
+
+<div class="socials">
+
+<a href="#">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-google"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</div>
+
+<!-- FOOTER BOX 2 -->
+
+<div class="footer-box">
+
+<h3>
+Quick Links
+</h3>
+
+<a href="#">Home</a><br>
+<a href="#">About</a><br>
+<a href="#">Services</a><br>
+<a href="#">Pricing</a><br>
+<a href="#">Gallery</a><br>
+<a href="#">Contact</a>
+
+</div>
+
+<!-- FOOTER BOX 3 -->
+
+<div class="footer-box">
+
+<h3>
+Opening Hours
+</h3>
+
+<p>Monday - Friday : 10AM - 11PM</p>
+
+<p>Saturday : 12PM - 1AM</p>
+
+<p>Sunday : Closed</p>
+
+</div>
+
+</div>
+
+<!-- FOOTER BOTTOM -->
+
+<div class="footer-bottom">
+
+<p>
+© 2026 Wine Bar. All Rights Reserved.
+</p>
+
+<div class="footer-links">
+
+<a href="#">
+Privacy Policy
+</a>
+
+<a href="#">
+Terms & Conditions
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* ================= DARK MODE ================= */
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("dark-mode");
+
+let darkBtn = document.getElementById("darkBtn");
+
+if(document.body.classList.contains("dark-mode")){
+
+darkBtn.innerHTML = "☀️";
+
+}else{
+
+darkBtn.innerHTML = "🌙";
+
+}
+
+}
+
+/* ================= RTL / LTR ================= */
+
+function toggleRTL(){
+
+let html = document.documentElement;
+
+let rtlBtn = document.getElementById("rtlBtn");
+
+if(html.getAttribute("dir") === "ltr"){
+
+html.setAttribute("dir","rtl");
+
+rtlBtn.innerHTML = "RTL";
+
+}else{
+
+html.setAttribute("dir","ltr");
+
+rtlBtn.innerHTML = "LTR";
+
+}
+
+}
+
+/* ================= LOGIN ================= */
+
+function openLogin(){
+
+document.getElementById("loginModal").style.display = "flex";
+
+}
+
+function closeLogin(){
+
+document.getElementById("loginModal").style.display = "none";
+
+}
+
+/* ================= CLOSE OUTSIDE ================= */
+
+window.onclick = function(e){
+
+let modal = document.getElementById("loginModal");
+
+if(e.target == modal){
+
+modal.style.display = "none";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

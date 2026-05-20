@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wine Bar Home</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#06110b;
+color:white;
+overflow-x:hidden;
+transition:0.4s;
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark-mode{
+background:#f5f5f5;
+color:#111;
+}
+
+body.dark-mode header{
+background:linear-gradient(
+90deg,
+#ffffff,
+#eeeeee,
+#ffffff
+);
+}
+
+body.dark-mode .nav-links a{
+color:#111;
+}
+
+body.dark-mode .gallery,
+body.dark-mode .reviews{
+background:#ececec;
+}
+
+body.dark-mode .price-card,
+body.dark-mode .review-box,
+body.dark-mode .login-box{
+background:white;
+color:#111;
+}
+
+body.dark-mode footer{
+background:#ddd;
+}
+
+body.dark-mode p{
+color:#444 !important;
+}
+
+/* ================= HEADER ================= */
+
+header{
+width:100%;
+position:sticky;
+top:0;
+z-index:999;
+background:linear-gradient(
+90deg,
+#02140c,
+#072518,
+#02140c
+);
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.navbar{
+width:92%;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 0;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#37d56c;
+}
+
+/* ================= NAVIGATION ================= */
+
+.nav-links{
+display:flex;
+gap:15px;
+align-items:center;
+list-style:none;
+flex-wrap:wrap;
+}
+
+.nav-links li{
+position:relative;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+padding:9px 14px;
+border-radius:12px;
+transition:0.3s;
+display:block;
+font-size:14px;
+}
+
+.nav-links a:hover{
+background:rgba(55,213,108,0.1);
+color:#37d56c;
+}
+
+.active-home{
+background:rgba(55,213,108,0.12);
+color:#37d56c !important;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown-menu{
+position:absolute;
+top:50px;
+left:0;
+width:180px;
+background:#0b1f15;
+border-radius:18px;
+padding:10px;
+display:none;
+}
+
+.dropdown:hover .dropdown-menu{
+display:block;
+}
+
+.dropdown-menu a{
+margin-bottom:8px;
+}
+
+/* ================= BUTTONS ================= */
+
+.nav-btns{
+display:flex;
+gap:10px;
+}
+
+.btn{
+padding:10px 18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(
+135deg,
+#1d8f4a,
+#37d56c
+);
+color:white;
+cursor:pointer;
+font-size:13px;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://www.shutterstock.com/image-photo/backlit-bottles-glassware-behind-bar-600nw-2197999103.jpg')
+center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-content{
+max-width:700px;
+}
+
+.hero-content h1{
+font-size:65px;
+margin-bottom:25px;
+}
+
+.hero-content span{
+color:#37d56c;
+}
+
+.hero-content p{
+line-height:2;
+color:#ddd;
+margin-bottom:30px;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:38px;
+color:#37d56c;
+margin-bottom:15px;
+}
+
+.section-title p{
+color:#bbb;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery{
+padding:100px 8%;
+background:#08150f;
+}
+
+.gallery-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.gallery-box{
+position:relative;
+overflow:hidden;
+border-radius:25px;
+}
+
+.gallery-box img{
+width:100%;
+height:320px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.gallery-box:hover img{
+transform:scale(1.1);
+}
+
+.gallery-content{
+position:absolute;
+bottom:0;
+width:100%;
+padding:20px;
+background:linear-gradient(
+transparent,
+rgba(0,0,0,0.8)
+);
+}
+
+.gallery-content h3{
+color:#37d56c;
+margin-bottom:10px;
+}
+
+/* ================= PRICING ================= */
+
+.pricing{
+padding:100px 8%;
+}
+
+.pricing-cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.price-card{
+background:#102218;
+padding:40px 30px;
+border-radius:25px;
+text-align:center;
+transition:0.4s;
+}
+
+.price-card:hover{
+transform:translateY(-10px);
+}
+
+.price-card h3{
+color:#37d56c;
+margin-bottom:20px;
+}
+
+.price{
+font-size:42px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+/* ================= REVIEWS ================= */
+
+.reviews{
+padding:100px 8%;
+background:#08150f;
+}
+
+.review-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.review-box{
+background:#102218;
+padding:35px;
+border-radius:25px;
+}
+
+.stars{
+color:gold;
+font-size:22px;
+margin-bottom:15px;
+}
+
+.review-box p{
+line-height:2;
+color:#ccc;
+}
+
+.review-box h3{
+margin-top:20px;
+color:#37d56c;
+}
+
+/* ================= LOGIN POPUP ================= */
+
+.login-modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+}
+
+.login-box{
+width:90%;
+max-width:380px;
+background:
+linear-gradient(
+135deg,
+#031b11,
+#042615,
+#02140c
+);
+border-radius:25px;
+padding:28px;
+text-align:center;
+box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.login-box h2{
+color:#37d56c;
+font-size:34px;
+margin-bottom:28px;
+}
+
+.login-box input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin-bottom:16px;
+font-size:15px;
+outline:none;
+}
+
+.login-main-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+margin-bottom:15px;
+font-size:16px;
+cursor:pointer;
+color:white;
+background:linear-gradient(
+135deg,
+#1ea34f,
+#39d46c
+);
+}
+
+.social-login{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.social-login button{
+flex:1;
+padding:14px;
+border:none;
+border-radius:14px;
+font-size:15px;
+cursor:pointer;
+}
+
+.create-account{
+margin-top:22px;
+border-top:1px solid rgba(255,255,255,0.15);
+padding-top:20px;
+}
+
+.create-account p{
+margin-bottom:16px;
+color:#ddd;
+font-size:15px;
+}
+
+.create-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:30px;
+background:linear-gradient(
+135deg,
+#ff9800,
+#ff5722
+);
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+.close-btn{
+margin-top:18px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:red;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:#020905;
+padding:80px 8%;
+}
+
+.footer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.footer-box h3{
+color:#37d56c;
+margin-bottom:20px;
+}
+
+.footer-box p,
+.footer-box a{
+color:#bbb;
+line-height:2;
+text-decoration:none;
+}
+
+.social-title{
+color:#37d56c;
+font-size:22px;
+margin:20px 0;
+}
+
+.socials{
+display:flex;
+gap:14px;
+}
+
+.socials a{
+width:54px;
+height:54px;
+border-radius:16px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+color:white;
+font-size:20px;
+background:rgba(255,255,255,0.05);
+transition:0.4s;
+}
+
+.socials a:hover{
+background:#37d56c;
+transform:translateY(-6px);
+}
+
+.copyright{
+text-align:center;
+margin-top:60px;
+color:#777;
+border-top:1px solid rgba(255,255,255,0.1);
+padding-top:30px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.footer-policy a{
+margin-left:20px;
+color:white;
+text-decoration:none;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.navbar{
+flex-direction:column;
+gap:18px;
+}
+
+.hero-content h1{
+font-size:42px;
+}
+
+.social-login{
+flex-direction:column;
+}
+
+.copyright{
+flex-direction:column;
+text-align:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+ 
+<div class="navbar">
+ 
+<div class="logo">
+Wine Bar
+</div>
+ 
+<ul class="nav-links">
+ 
+<li class="dropdown">
+ 
+<a href="index.html" class="active-home">
+Home ▾
+</a>
+ 
+<div class="dropdown-menu">
+ 
+<a href="index.html">Home 1</a>
+<a href="home.html">Home 2</a>
+ 
+</div>
+ 
+</li>
+<li><a href="about.html">About</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+ 
+</ul>
+ 
+<div class="nav-btns">
+ 
+<button class="btn"
+onclick="toggleDarkMode()"
+id="darkBtn">
+🌙
+</button>
+ 
+<button class="btn"
+onclick="toggleRTL()"
+id="rtlBtn">
+LTR
+</button>
+ 
+<a href="loginsignup.html" class="btn">Login</a>
+</button>
+ 
+</div>
+ 
+</div>
+ 
+</header>
+ 
+ 
+<!-- ================= HERO ================= -->
+ 
+<section class="hero" id="home">
+ 
+<div class="hero-content">
+ 
+<h1>
+Wine Bar
+</h1>
+ 
+<p>
+  Wine production relies on the natural sugars and acids of grapes, separating it from grain-based alcohols
+Enjoy premium wines, romantic atmosphere,
+live music and unforgettable luxury moments.
+</p>
+ 
+<button class="btn">
+Explore More
+</button>
+ 
+</div>
+ 
+</section>
+ 
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Luxury <span>Wine</span> Experience
+</h1>
+
+<p>
+Enjoy premium wines,
+live music,
+romantic candle-light dinners,
+and unforgettable luxury moments.
+</p>
+
+<button class="btn">
+Book Table
+</button>
+
+</div>
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+
+<section class="gallery">
+
+<div class="section-title">
+
+<h2>
+Wine Gallery
+</h2>
+
+<p>
+Luxury moments from our wine bar
+</p>
+
+</div>
+
+<div class="gallery-container">
+
+<div class="gallery-box">
+
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974">
+
+<div class="gallery-content">
+
+<h3>
+Luxury Interior
+</h3>
+
+<p>
+Romantic premium atmosphere.
+</p>
+
+</div>
+
+</div>
+
+<div class="gallery-box">
+
+<img src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?q=80&w=2070">
+
+<div class="gallery-content">
+
+<h3>
+Premium Wines
+</h3>
+
+<p>
+Imported wine collections.
+</p>
+
+</div>
+
+</div>
+
+<div class="gallery-box">
+
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070">
+
+<div class="gallery-content">
+
+<h3>
+Luxury Dining
+</h3>
+
+<p>
+Chef special dishes and wine pairing.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= PRICING ================= -->
+
+<section class="pricing">
+
+<div class="section-title">
+
+<h2>
+Pricing Plans
+</h2>
+
+<p>
+Choose your luxury package
+</p>
+
+</div>
+
+<div class="pricing-cards">
+
+<div class="price-card">
+
+<h3>Basic</h3>
+
+<div class="price">
+$49
+</div>
+
+<p>
+Wine tasting for 2 persons
+</p>
+
+<button class="btn">
+Choose Plan
+</button>
+
+</div>
+
+<div class="price-card">
+
+<h3>Premium</h3>
+
+<div class="price">
+$99
+</div>
+
+<p>
+Luxury dining and imported wines
+</p>
+
+<button class="btn">
+Choose Plan
+</button>
+
+</div>
+
+<div class="price-card">
+
+<h3>VIP</h3>
+
+<div class="price">
+$199
+</div>
+
+<p>
+VIP room and unlimited wines
+</p>
+
+<button class="btn">
+Choose Plan
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= REVIEWS ================= -->
+
+<section class="reviews">
+
+<div class="section-title">
+
+<h2>
+Customer Reviews
+</h2>
+
+<p>
+What our guests say
+</p>
+
+</div>
+
+<div class="review-container">
+
+<div class="review-box">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+Amazing atmosphere and luxury service.
+</p>
+
+<h3>
+— Sophia Williams
+</h3>
+
+</div>
+
+<div class="review-box">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+Beautiful interiors and premium wines.
+</p>
+
+<h3>
+— Daniel Thomas
+</h3>
+
+</div>
+
+<div class="review-box">
+
+<div class="stars">
+★★★★★
+</div>
+
+<p>
+Excellent dining and unforgettable nights.
+</p>
+
+<h3>
+— Olivia James
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= OUR SERVICES ================= -->
+
+<section class="gallery">
+
+<div class="section-title">
+
+<h2>
+Our Services
+</h2>
+
+<p>
+Premium luxury services for our guests
+</p>
+
+</div>
+
+<div class="gallery-container">
+
+<div class="gallery-box">
+
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070">
+
+<div class="gallery-content">
+
+<h3>
+Private Dining
+</h3>
+
+<p>
+Luxury private dining rooms with premium service.
+</p>
+
+</div>
+
+</div>
+
+<div class="gallery-box">
+
+<img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2070">
+
+<div class="gallery-content">
+
+<h3>
+Wine Tasting
+</h3>
+
+<p>
+Exclusive imported wine tasting experience.
+</p>
+
+</div>
+
+</div>
+
+<div class="gallery-box">
+
+<img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=2070">
+
+<div class="gallery-content">
+
+<h3>
+Live Music
+</h3>
+
+<p>
+Romantic live music every weekend night.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= SPECIAL MENU ================= -->
+
+<section class="pricing">
+
+<div class="section-title">
+
+<h2>
+Special Menu
+</h2>
+
+<p>
+Chef special dishes & premium drinks
+</p>
+
+</div>
+
+<div class="pricing-cards">
+
+<div class="price-card">
+
+<h3>
+Italian Pasta
+</h3>
+
+<div class="price">
+$35
+</div>
+
+<p>
+Creamy pasta with luxury wine pairing.
+</p>
+
+<button class="btn">
+Order Now
+</button>
+
+</div>
+
+<div class="price-card">
+
+<h3>
+Grilled Steak
+</h3>
+
+<div class="price">
+$65
+</div>
+
+<p>
+Premium steak with imported red wine.
+</p>
+
+<button class="btn">
+Order Now
+</button>
+
+</div>
+
+<div class="price-card">
+
+<h3>
+Sea Food Combo
+</h3>
+
+<div class="price">
+$85
+</div>
+
+<p>
+Luxury seafood platter and champagne.
+</p>
+
+<button class="btn">
+Order Now
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= EVENTS SECTION ================= -->
+
+<section class="reviews">
+
+<div class="section-title">
+
+<h2>
+Upcoming Events
+</h2>
+
+<p>
+Enjoy unforgettable luxury nights
+</p>
+
+</div>
+
+<div class="review-container">
+
+<div class="review-box">
+
+<div class="stars">
+
+</div>
+
+<p>
+Friday Night DJ Party with luxury cocktails and wines.
+</p>
+
+<h3>
+18 May 2026
+</h3>
+
+</div>
+
+<div class="review-box">
+
+<div class="stars">
+
+</div>
+
+<p>
+Premium Wine Tasting Event with imported collections.
+</p>
+
+<h3>
+25 May 2026
+</h3>
+
+</div>
+
+<div class="review-box">
+
+<div class="stars">
+
+</div>
+
+<p>
+Live Jazz Music Dinner Night with candle light setup.
+</p>
+
+<h3>
+30 May 2026
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="gallery">
+
+<div class="section-title">
+
+<h2>
+Contact Us
+</h2>
+
+<p>
+Get in touch with our luxury wine bar
+</p>
+
+</div>
+
+<div class="pricing-cards">
+
+<div class="price-card">
+
+<h3>
+Location
+</h3>
+
+<p>
+Luxury Wine Bar,
+New York City,
+USA
+</p>
+
+</div>
+
+<div class="price-card">
+
+<h3>
+Phone
+</h3>
+
+<p>
++1 98765 43210
+</p>
+
+<p>
++1 12345 67890
+</p>
+
+</div>
+
+<div class="price-card">
+
+<h3>
+Email
+</h3>
+
+<p>
+info@winebar.com
+</p>
+
+<p>
+support@winebar.com
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= LOGIN POPUP ================= -->
+
+<div class="login-modal" id="loginModal">
+
+<div class="login-box">
+
+<h2>
+Login / Signup
+</h2>
+
+<input type="email"
+placeholder="Enter Email Address">
+
+<input type="password"
+placeholder="Enter Password">
+
+<button class="login-main-btn">
+Login
+</button>
+
+<button class="login-main-btn">
+Signup
+</button>
+
+<div class="social-login">
+
+<button>
+<i class="fa-brands fa-google"></i>
+Google
+</button>
+
+<button>
+<i class="fa-brands fa-facebook-f"></i>
+Facebook
+</button>
+
+</div>
+
+<div class="create-account">
+
+<p>
+Don't have an account?
+</p>
+
+<button class="create-btn">
+Create New Account
+</button>
+
+</div>
+
+<button class="close-btn"
+onclick="closeLogin()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-container">
+
+<div class="footer-box">
+
+<h3>
+Wine Bar
+</h3>
+
+<p>
+Luxury wine tasting room with premium wines,
+fine dining,
+and elegant atmosphere.
+</p>
+
+<h3 class="social-title">
+Follow Us
+</h3>
+
+<div class="socials">
+
+<a href="#">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-x-twitter"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</div>
+
+<div class="footer-box">
+
+<h3>
+Quick Links
+</h3>
+
+<a href="#">Home</a><br>
+<a href="#">Services</a><br>
+<a href="#">Pricing</a><br>
+<a href="#">Gallery</a><br>
+<a href="#">Events</a><br>
+<a href="#">Contact</a>
+
+</div>
+
+<div class="footer-box">
+
+<h3>
+Opening Hours
+</h3>
+
+<p>Monday - Friday : 10AM - 11PM</p>
+<p>Saturday : 12PM - 1AM</p>
+<p>Sunday : Closed</p>
+
+</div>
+
+</div>
+
+<div class="copyright">
+
+<div>
+© 2026 Wine Bar. All Rights Reserved
+</div>
+
+<div class="footer-policy">
+
+<a href="#">
+Privacy Policy
+</a>
+
+<a href="#">
+Terms & Conditions
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* DARK MODE */
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("dark-mode");
+
+let darkBtn =
+document.getElementById("darkBtn");
+
+if(document.body.classList.contains("dark-mode")){
+
+darkBtn.innerHTML = "☀️";
+
+}else{
+
+darkBtn.innerHTML = "🌙";
+
+}
+
+}
+
+/* RTL / LTR */
+
+function toggleRTL(){
+
+let html = document.documentElement;
+
+let rtlBtn =
+document.getElementById("rtlBtn");
+
+if(html.getAttribute("dir") === "ltr"){
+
+html.setAttribute("dir","rtl");
+
+rtlBtn.innerHTML = "RTL";
+
+}else{
+
+html.setAttribute("dir","ltr");
+
+rtlBtn.innerHTML = "LTR";
+
+}
+
+}
+
+/* LOGIN POPUP */
+
+function openLogin(){
+
+document.getElementById("loginModal")
+.style.display = "flex";
+
+}
+
+function closeLogin(){
+
+document.getElementById("loginModal")
+.style.display = "none";
+
+}
+
+/* CLOSE OUTSIDE */
+
+window.onclick = function(e){
+
+let modal =
+document.getElementById("loginModal");
+
+if(e.target == modal){
+
+modal.style.display = "none";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

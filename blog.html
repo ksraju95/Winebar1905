@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Wine Bar Blog</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#03120c;
+  color:white;
+  overflow-x:hidden;
+  transition:0.4s;
+}
+
+/* ================= LIGHT MODE ================= */
+
+body.light-mode{
+  background:#f5f5f5;
+  color:#111;
+}
+
+body.light-mode header{
+  background:white;
+}
+
+body.light-mode .navbar a{
+  color:#111;
+}
+
+body.light-mode .blog-card,
+body.light-mode .info-card,
+body.light-mode .article-section,
+body.light-mode footer{
+  background:white;
+  color:#111;
+}
+
+body.light-mode .blog-content p,
+body.light-mode .article-box p,
+body.light-mode .footer-box p,
+body.light-mode .footer-box a{
+  color:#444;
+}
+
+/* ================= HEADER ================= */
+
+
+header{
+  width:100%;
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:linear-gradient(90deg,#02140c,#072518,#02140c);
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.navbar{
+  width:95%;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 0;
+  gap:20px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#37d56c;
+  white-space:nowrap;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+  flex-wrap:wrap;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  padding:10px 16px;
+  border-radius:10px;
+  transition:0.3s;
+  font-size:15px;
+  display:block;
+}
+
+.nav-links a:hover{
+  background:rgba(55,213,108,0.1);
+  color:#37d56c;
+}
+
+.active{
+  background:rgba(55,213,108,0.15);
+  color:#37d56c !important;
+}
+
+.nav-btns{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#37d56c;
+}
+
+.nav-links{
+  display:flex;
+  gap:12px;
+  list-style:none;
+  align-items:center;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  padding:10px 14px;
+  border-radius:10px;
+  transition:0.3s;
+  font-size:15px;
+}
+
+.nav-links a:hover{
+  background:rgba(55,213,108,0.1);
+  color:#37d56c;
+}
+
+.active{
+  background:rgba(55,213,108,0.12);
+  color:#37d56c !important;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown-menu{
+  position:absolute;
+  top:100%;
+  left:0;
+  background:#102218;
+  min-width:180px;
+  border-radius:14px;
+  padding:10px 0;
+  display:none;
+  flex-direction:column;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:12px 18px;
+}
+
+.dropdown:hover .dropdown-menu{
+  display:flex;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+  padding:9px 18px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#1d8f4a,#37d56c);
+  color:white;
+  cursor:pointer;
+  transition:0.4s;
+  font-size:14px;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+.nav-btns{
+  display:flex;
+  gap:10px;
+}
+
+/* ================= LOGIN POPUP ================= */
+
+.login-popup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100vh;
+  background:rgba(0,0,0,0.8);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.login-box{
+  background:#0d2016;
+  width:360px;
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  position:relative;
+}
+
+.login-box h2{
+  color:#37d56c;
+  margin-bottom:25px;
+}
+
+.login-box input{
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  border:none;
+  border-radius:12px;
+  outline:none;
+}
+
+.close-btn{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:22px;
+  cursor:pointer;
+  color:white;
+}
+
+/* ================= HERO ================= */
+
+.blog-hero{
+  height:85vh;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+  url('https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?q=80&w=1974')
+  center/cover;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:70px;
+  margin-bottom:20px;
+}
+
+.hero-content span{
+  color:#37d56c;
+}
+
+.hero-content p{
+  max-width:800px;
+  margin:auto;
+  color:#ddd;
+  line-height:2;
+  font-size:18px;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  font-size:45px;
+  color:#37d56c;
+  margin-bottom:15px;
+}
+
+.section-title p{
+  color:#bbb;
+  font-size:18px;
+}
+
+/* ================= BLOG SECTION ================= */
+
+.blog{
+  padding:100px 8%;
+}
+
+.blog-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:35px;
+}
+
+.blog-card{
+  background:#0d2016;
+  border-radius:30px;
+  overflow:hidden;
+  transition:0.4s;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.blog-card:hover{
+  transform:translateY(-10px);
+}
+
+.blog-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.blog-content{
+  padding:30px;
+}
+
+.blog-date{
+  color:#37d56c;
+  margin-bottom:15px;
+}
+
+.blog-content h3{
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+.blog-content p{
+  color:#ccc;
+  line-height:2;
+  margin-bottom:25px;
+}
+
+.read-btn{
+  text-decoration:none;
+  color:#37d56c;
+  font-size:17px;
+  font-weight:bold;
+}
+/* =========================
+   BLOG DETAILS SECTION
+========================= */
+
+.blog-details-section{
+padding:70px 8%;
+background:#08150f;
+}
+
+.blog-details-container{
+display:flex;
+flex-direction:column;
+gap:35px;
+}
+
+.blog-details-card{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+
+background:#0d2016;
+padding:22px;
+border-radius:24px;
+
+align-items:center;
+transition:0.4s;
+}
+
+.blog-details-card:hover{
+transform:translateY(-8px);
+}
+
+.blog-details-image img{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.blog-details-content{
+padding:10px;
+}
+
+.blog-mini-date{
+color:#37d56c;
+font-size:14px;
+margin-bottom:15px;
+}
+
+.blog-details-content h3{
+font-size:30px;
+margin-bottom:18px;
+color:#37d56c;
+}
+
+.blog-details-content p{
+color:#d5d5d5;
+line-height:1.9;
+margin-bottom:18px;
+font-size:15px;
+}
+
+/* LIGHT MODE */
+
+body.light-mode .blog-details-section{
+background:#ececec;
+}
+
+body.light-mode .blog-details-card{
+background:white;
+}
+
+body.light-mode .blog-details-content p{
+color:#444;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.blog-details-section{
+padding:60px 6%;
+}
+
+.blog-details-image img{
+height:220px;
+}
+
+.blog-details-content h3{
+font-size:24px;
+}
+
+.blog-details-content p{
+font-size:14px;
+}
+
+}
+
+/* ================= INFO SECTION ================= */
+
+.info-section{
+  padding:100px 8%;
+}
+
+.info-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.info-card{
+  background:#0d2016;
+  border-radius:30px;
+  padding:40px;
+  text-align:center;
+  transition:0.4s;
+}
+
+.info-card:hover{
+  transform:translateY(-10px);
+}
+
+.info-card i{
+  font-size:60px;
+  color:#37d56c;
+  margin-bottom:25px;
+}
+
+.info-card h3{
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+.info-card p{
+  color:#ccc;
+  line-height:2;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#020905;
+  padding:70px 8%;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:35px;
+}
+
+.footer-box h3{
+  color:#37d56c;
+  margin-bottom:18px;
+}
+
+.footer-box p,
+.footer-box a{
+  color:#bbb;
+  text-decoration:none;
+  line-height:2;
+}
+
+.socials{
+  display:flex;
+  gap:12px;
+  margin-top:20px;
+}
+.social-heading{
+  font-size:18px;
+  margin-top:20px;
+  margin-bottom:15px;
+  color:#37d56c; /* Green color */
+  font-weight:bold;
+}
+
+
+.socials a{
+  width:45px;
+  height:45px;
+  border-radius:10px;
+  background:#0d2016;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.socials a:hover{
+  background:#37d56c;
+  color:black;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.navbar{
+  flex-direction:column;
+  gap:15px;
+}
+
+.nav-links{
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.hero-content h1{
+  font-size:42px;
+}
+
+.section-title h2{
+  font-size:34px;
+}
+
+.about-text h2,
+.story-text h2{
+  font-size:30px;
+}
+
+}
+
+/* ================= COPYRIGHT ================= */
+
+.bottom-footer{
+  margin-top:40px;
+  padding-top:25px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.bottom-footer p{
+  color:#888;
+}
+
+.footer-links{
+  display:flex;
+  gap:20px;
+}
+
+.footer-links a{
+  color:#bbb;
+  text-decoration:none;
+}
+
+</style>
+
+<body>
+
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="navbar">
+
+<!-- LOGO -->
+
+<div class="logo">
+Wine Bar
+</div>
+
+<!-- NAVIGATION -->
+
+<ul class="nav-links">
+
+<li class="dropdown">
+
+<a href="index.html" class="active">
+Home ▾
+</a>
+
+<div class="dropdown-menu">
+<a href="home.html">Home 2</a>
+</div>
+
+</li>
+
+<li><a href="about.html">About</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+
+</ul>
+
+<!-- BUTTONS -->
+
+<div class="nav-btns">
+
+<button class="btn" onclick="toggleTheme()">
+🌙
+</button>
+
+<button class="btn" onclick="toggleRTL()">
+RTL
+</button>
+
+<a href="loginsignup.html" class="btn">Login</a>
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ================= LOGIN ================= -->
+
+<div class="login-popup" id="loginPopup">
+
+<div class="login-box">
+
+<span class="close-btn" onclick="closeLogin()">
+×
+</span>
+
+<h2>
+Login Account
+</h2>
+
+<input type="text" placeholder="Enter Username">
+
+<input type="email" placeholder="Enter Email">
+
+<input type="password" placeholder="Enter Password">
+
+<button class="btn" style="width:100%;">
+Login
+</button>
+
+<br><br>
+
+<button class="btn" style="width:100%;">
+Create Account
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= HERO ================= -->
+
+<section class="blog-hero">
+
+<div class="hero-content">
+
+<h1>
+Luxury <span>Wine Blog</span>
+</h1>
+
+<p>
+Explore premium wine collections,
+modern hospitality,
+luxury dining experiences,
+and expert wine tasting articles.
+</p>
+
+</div>
+
+</section>
+
+<!-- ================= BLOG ================= -->
+
+<section class="blog">
+
+<div class="section-title">
+
+<h2>
+Latest Blog Articles
+</h2>
+
+<p>
+Luxury wine stories and hospitality insights
+</p>
+
+</div>
+
+<div class="blog-container">
+
+<!-- CARD 1 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?q=80&w=1974">
+
+<div class="blog-content">
+
+<div class="blog-date">
+15 May 2026
+</div>
+
+<h3>
+Premium Red Wine Experience
+</h3>
+
+<p>
+Discover elegant imported wines with unforgettable premium taste.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=2070">
+
+<div class="blog-content">
+
+<div class="blog-date">
+18 May 2026
+</div>
+
+<h3>
+Luxury VIP Lounge Design
+</h3>
+
+<p>
+Modern hospitality ideas and elegant luxury interiors.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=2070">
+
+<div class="blog-content">
+
+<div class="blog-date">
+22 May 2026
+</div>
+
+<h3>
+Luxury Food Pairings
+</h3>
+
+<p>
+Best imported wines served with premium dining experiences.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?q=80&w=1974">
+
+<div class="blog-content">
+
+<div class="blog-date">
+25 May 2026
+</div>
+
+<h3>
+Live Music Nights
+</h3>
+
+<p>
+Relaxing romantic evenings with elegant music atmosphere.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- CARD 5 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070">
+
+<div class="blog-content">
+
+<div class="blog-date">
+28 May 2026
+</div>
+
+<h3>
+Modern Interior Design
+</h3>
+
+<p>
+Elegant lighting and luxury furniture create premium atmosphere.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- CARD 6 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974">
+
+<div class="blog-content">
+
+<div class="blog-date">
+30 May 2026
+</div>
+
+<h3>
+Private Celebration Events
+</h3>
+
+<p>
+Luxury birthday and anniversary celebrations with VIP services.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- NEW CARD 7 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070">
+
+<div class="blog-content">
+
+<div class="blog-date">
+02 June 2026
+</div>
+
+<h3>
+Elegant Dinner Moments
+</h3>
+
+<p>
+Luxury candle-light dinners with premium wine collections.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- NEW CARD 8 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2074">
+
+<div class="blog-content">
+
+<div class="blog-date">
+05 June 2026
+</div>
+
+<h3>
+Night Bar Experience
+</h3>
+
+<p>
+Modern nightlife with stylish atmosphere and relaxing music.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+<!-- NEW CARD 9 -->
+
+<div class="blog-card">
+
+<img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1974">
+
+<div class="blog-content">
+
+<div class="blog-date">
+08 June 2026
+</div>
+
+<h3>
+Luxury Cocktail Lounge
+</h3>
+
+<p>
+Exclusive cocktail experiences with modern premium hospitality.
+</p>
+
+<a href="#" class="read-btn">
+Read More →
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= BLOG DETAILS SECTION ================= -->
+
+<section class="blog-details-section">
+
+<div class="section-title">
+
+<h2>
+Blog Details
+</h2>
+
+<p>
+Premium wine stories with elegant Wine bar  experiences
+</p>
+
+</div>
+
+<div class="blog-details-container">
+
+<!-- BLOG DETAILS CARD 1 -->
+
+<div class="blog-details-card">
+
+<div class="blog-details-image">
+
+<img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2070">
+
+</div>
+
+<div class="blog-details-content">
+
+<div class="blog-mini-date">
+
+</div>
+
+<h3>
+Premium Wine Collection Experience
+</h3>
+
+<p>
+Experience luxury imported wines carefully selected
+from France and Italy. Our premium wine collection
+offers rich flavors, elegant aroma, and unforgettable
+dining moments for every guest.
+</p>
+
+<p>
+Enjoy relaxing candle-light atmosphere,
+professional hospitality,
+and romantic music nights with modern interior design.
+</p>
+
+<button class="btn">
+Read Full Story
+</button>
+
+</div>
+
+</div>
+
+<!-- BLOG DETAILS CARD 2 -->
+
+<div class="blog-details-card">
+
+<div class="blog-details-image">
+
+<img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=2070">
+
+</div>
+
+<div class="blog-details-content">
+
+<div class="blog-mini-date">
+
+</div>
+
+<h3>
+Luxury VIP Lounge Nights
+</h3>
+
+<p>
+Discover elegant VIP lounge seating with luxury interiors,
+premium drinks,
+and unforgettable nightlife experiences designed
+for comfort and relaxation.
+</p>
+
+<p>
+Our live music nights and premium hospitality
+create the perfect destination for romantic dinners,
+private parties,
+and stylish celebrations.
+</p>
+
+<button class="btn">
+Explore More
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section class="info-section">
+
+<div class="section-title">
+
+<h2>
+Modern Wine Bar Services
+</h2>
+
+<p>
+Professional hospitality and luxury experiences
+</p>
+
+</div>
+
+<div class="info-container">
+
+<div class="info-card">
+
+<i class="fa-solid fa-wine-glass"></i>
+
+<h3>
+Premium Wines
+</h3>
+
+<p>
+Imported luxury wine collections selected by experts.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<i class="fa-solid fa-music"></i>
+
+<h3>
+Live Music
+</h3>
+
+<p>
+Relaxing performances with elegant romantic atmosphere.
+</p>
+
+</div>
+
+<div class="info-card">
+
+<i class="fa-solid fa-utensils"></i>
+
+<h3>
+Luxury Dining
+</h3>
+
+<p>
+Premium food pairings with stylish modern presentation.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-container">
+
+<div class="footer-box">
+
+<h3>Wine Bar</h3>
+
+<p>
+Luxury wine tasting room with premium dining,
+live music,
+and unforgettable hospitality experiences.
+</p>
+<h4 class="social-heading">
+Social Media Follow Us
+</h4>
+<div class="socials">
+
+<a href="#">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-instagram"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-x-twitter"></i>
+</a>
+
+<a href="#">
+<i class="fa-brands fa-youtube"></i>
+</a>
+
+</div>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Quick Links</h3>
+
+<a href="index.html">Home</a><br>
+<a href="about.html">About</a><br>
+<a href="services.html">Services</a><br>
+<a href="pricing.html">Pricing</a><br>
+<a href="blog.html">Blog</a><br>
+<a href="contact.html">Contact</a>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Our Services</h3>
+
+<p>Premium Wine Tasting</p>
+<p>Luxury Dining</p>
+<p>Private Events</p>
+<p>Live Music Nights</p>
+<p>VIP Lounge</p>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Contact Info</h3>
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+ Andhra Pradesh, India
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
+ +91 98765 43210
+</p>
+
+<p>
+<i class="fa-solid fa-envelope"></i>
+ info@winebar.com
+</p>
+
+<p>
+<i class="fa-solid fa-clock"></i>
+ Mon - Sat : 10AM - 11PM
+</p>
+
+</div>
+
+</div>
+
+<div class="bottom-footer">
+
+<p>
+© 2026 Wine Bar. All Rights Reserved.
+</p>
+
+<div class="footer-links">
+
+<a href="#">
+Privacy Policy
+</a>
+
+<a href="#">
+Terms & Conditions
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function toggleTheme(){
+  document.body.classList.toggle("light-mode");
+}
+
+function toggleRTL(){
+
+  if(document.documentElement.dir === "rtl"){
+    document.documentElement.dir = "ltr";
+  }
+
+  else{
+    document.documentElement.dir = "rtl";
+  }
+
+}
+
+function openLogin(){
+  document.getElementById("loginPopup").style.display="flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginPopup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
